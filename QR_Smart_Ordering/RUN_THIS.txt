@@ -1,0 +1,111 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║           🎯 SMART ORDERING SYSTEM - REFRESHED & READY 🎯            ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+📱 YOUR NEW SERVER DETAILS (REFRESHED):
+═══════════════════════════════════════════════════════════════════════
+
+  ✅ Your Computer IP:     192.168.1.42
+  ✅ Website URL:          http://192.168.1.42:5000
+  ✅ Localhost:            http://localhost:5000
+  ✅ QR Code Location:     data/qr_codes/MAIN_QR_CODE.png
+  ✅ All 60 QR Codes:      data/qr_codes/ (folder)
+
+═══════════════════════════════════════════════════════════════════════
+
+⚡ WHAT YOU NEED TO RUN:
+═══════════════════════════════════════════════════════════════════════
+
+  👉 MAIN COMMAND (RUN THIS FIRST):
+
+     python web_server.py
+
+  This starts the ordering website on your computer.
+  Keep this terminal open while using the system.
+
+═══════════════════════════════════════════════════════════════════════
+
+📋 STEP-BY-STEP USAGE:
+═══════════════════════════════════════════════════════════════════════
+
+  STEP 1: Start the Server
+  ────────────────────────────────────────────────────────────────────
+  Open PowerShell/Terminal and run:
+  
+  cd "c:\Users\bejja\Mini project 1\QR_Smart_Ordering"
+  python web_server.py
+  
+  ✓ You should see: [INFO] QR Smart Ordering System - Web Server
+  ✓ Keep this running!
+
+
+  STEP 2: Test on Your Desktop (Optional)
+  ────────────────────────────────────────────────────────────────────
+  Open your web browser and go to:
+  
+  http://localhost:5000
+  
+  ✓ You should see the menu website
+
+
+  STEP 3: Scan QR Code on Your Phone
+  ────────────────────────────────────────────────────────────────────
+  1. Open your phone camera app
+  2. Point at the QR code image:
+     data/qr_codes/MAIN_QR_CODE.png
+  3. Tap the notification that pops up
+  4. Website opens automatically! 🎉
+
+
+  STEP 4: Or Access Directly on Phone
+  ────────────────────────────────────────────────────────────────────
+  On your phone browser, go to:
+  
+  http://192.168.1.42:5000
+
+═══════════════════════════════════════════════════════════════════════
+
+⚠️  IMPORTANT NOTES:
+═══════════════════════════════════════════════════════════════════════
+
+  ❌ MUST: Web server is running (python web_server.py)
+  ❌ MUST: Keep web_server.py terminal open
+  ❌ MUST: Phone on SAME WiFi network
+  ❌ MUST: Server port 5000 not blocked by firewall
+  
+  ✅ OPTIONAL: Print or screenshot the QR code
+  ✅ OPTIONAL: Share QR code with others on your network
+
+═══════════════════════════════════════════════════════════════════════
+
+🔧 OTHER HELPFUL SCRIPTS:
+═══════════════════════════════════════════════════════════════════════
+
+  If you need to regenerate QR codes later:
+  
+  python generate_qr_codes.py
+  
+  To verify your setup is working:
+  
+  python verify_qr_setup.py
+
+═══════════════════════════════════════════════════════════════════════
+
+📍 YOUR QR CODE FILES:
+═══════════════════════════════════════════════════════════════════════
+
+  MAIN QR CODE (Use This!):
+  └─ data/qr_codes/MAIN_QR_CODE.png ← SCAN THIS
+
+  ALL QR CODES FOLDER:
+  └─ data/qr_codes/ (contains 60+ QR code images)
+
+═══════════════════════════════════════════════════════════════════════
+
+✅ READY? JUST RUN:
+
+   python web_server.py
+
+Then scan your QR code! 📱
+
+═══════════════════════════════════════════════════════════════════════

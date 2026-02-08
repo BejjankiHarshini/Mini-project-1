@@ -338,7 +338,7 @@
                 {% if menu_image_exists and menu_image_url %}
                     <div class="menu-image-container">
                         <h3 style="color: #667eea; margin-bottom: 10px;">📋 Menu</h3>
-                        <img src="{{ menu_image_url }}" alt="Menu" class="menu-image" onerror="this.parentElement.innerHTML='<div class=\"no-image\">📋 Menu image not found</div>'">
+                        <img src="{{ menu_image_url }}" alt="Menu" class="menu-image" onerror="this.parentElement.innerHTML='<div class=\"no-image\">📋</div>
                     </div>
                 {% else %}
                     <div class="no-image">

@@ -9,6 +9,14 @@ from src.order_system.token_generator import TokenGenerator
 import os
 import sys
 from datetime import datetime
+from src.qr_module.qr_generator import QRCodeGenerator
+import socket
+from flask import Flask, jsonify # (existing imports)
+# --- STEP 1: Import the tunnel tool ---
+# Run 'pip install flask-ngrok' in your terminal first!
+from flask_ngrok import run_with_ngrok
+server_url=QRCodeGenerator.get_server_url()
+print(f"[INFO] Server URL: {server_url}")
 
 app = Flask(__name__, template_folder='templates')
 app.secret_key = 'smart_ordering_system_secret_2026'
@@ -333,11 +341,80 @@ def server_error(error):
     return jsonify({"error": "Server error"}), 500
 
 
-if __name__ == '__main__':
-    print("[INFO] QR Smart Ordering System - Web Server")
-    print("=" * 50)
-    print("[INFO] Access at: http://localhost:5000")
-    print("[INFO] Scan QR code to access from mobile")
-    print("=" * 50)
+# if __name__ == '__main__':
+#     qr=QRCodeGenerator()
+#     # This generates a general QR code for the main menu
+#     qr.generate_qr_code("/", item_name="MainMenu", item_data="http://192.168.1.42:5000")
+#     server_url=qr.get_server_url()
+#     print(f"[INFO] Access the server at: {server_url}")
+#     print("[INFO] Scan QR code to access from mobile")
+# app.run(debug=True, host='0.0.0.0', port=5000)
+# if __name__ == '__main__':
+    # Use the IP address that showed up in your successful diagnostic
+    local_ip = "192.168.1.42" 
+    server_url = f"http://{local_ip}:5000"
     
+    # Initialize your QR generator
+    qr = QRCodeGenerator()
+    
+    # Generate the QR code using your local IP
+    qr.generate_qr_code("/", item_name="MainMenu", item_data=server_url)
+    
+    print("-" * 30)
+    print(f"SUCCESS: Server is starting!")
+    print(f"Scan the QR code to reach: {server_url}")
+    print("-" * 30)
+
+    # Run the server on all network interfaces
     app.run(debug=True, host='0.0.0.0', port=5000)
+if __name__ == '__main__':
+    # Using your confirmed IPv4 address
+    local_ip = "192.168.1.42" 
+    server_url = f"http://{local_ip}:5000"
+    
+    qr = QRCodeGenerator()
+    
+    # This ensures the QR code points to your laptop's IP
+    qr.generate_qr_code("/", item_name="MainMenu", item_data=server_url)
+    
+    print("-" * 30)
+    print(f"SUCCESS: Scan the QR code to access: {server_url}")
+    print("-" * 30)
+
+    # Keep this exactly as is - it opens the 'doors' for your phone
+    app.run(debug=True, host='0.0.0.0', port=5000)
+def get_my_ip():
+    """This function detects the IP address of the laptop on the current Wi-Fi"""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        # It doesn't actually send data; it just checks how it would talk to the internet
+        s.connect(('8.8.8.8', 1))
+        IP = s.getsockname()[0]
+    except Exception:
+        IP = '127.0.0.1'
+    finally:
+        s.close()
+    return IP
+
+if __name__ == '__main__':
+    # 1. Automatically get the current IP (updates every time you change Wi-Fi)
+    current_ip = get_my_ip()
+    
+    # 2. Build the server URL dynamically
+    server_url = f"http://{current_ip}:5000"
+    
+    # 3. Create the QR generator object
+    qr = QRCodeGenerator()
+    
+    # 4. Generate the QR code with the FRESH IP address
+    # This ensures the QR code always points to the right place
+    qr.generate_qr_code("/", item_name="MainMenu", item_data=server_url)
+    
+    print("\n" + "="*40)
+    print(f" NETWORK DETECTED: {current_ip}")
+    print(f" SCAN QR TO OPEN:  {server_url}")
+    print("="*40 + "\n")
+    
+    # 5. Start the server
+    app.run(debug=True, host='0.0.0.0', port=5000)
+    
